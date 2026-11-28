@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOD POISON! & WOULD YOU LIKE SOME...? 🍕☠️ — Classroom TV Touchscreen Game</title>
+  <!-- Google Fonts: Fredoka & Nunito for playful, high-legibility classroom TV display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            body: ['"Nunito"', 'sans-serif'],
+          },
+          boxShadow: {
+            'cartoon': '0 6px 0 rgba(15, 23, 42, 0.22)',
+            'cartoon-lg': '0 10px 0 rgba(15, 23, 42, 0.25)',
+            'cartoon-pressed': '0 2px 0 rgba(15, 23, 42, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Playful food-themed background pattern & classroom TV touchscreen optimization */
+    :root {
+      --bg-cream: #FFF9EB;
+      --bg-dots: #FDE68A;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--bg-dots) 2.5px, transparent 2.5px),
+        radial-gradient(#FED7AA 2.5px, var(--bg-cream) 2.5px);
+      background-size: 48px 48px;
+      background-position: 0 0, 24px 24px;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Custom Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7), 0 8px 0 rgba(15, 23, 42, 0.22); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(250, 204, 21, 0), 0 8px 0 rgba(15, 23, 42, 0.22); }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-12px, -8px) rotate(-1.5deg); }
+      20% { transform: translate(12px, 6px) rotate(1.5deg); }
+      30% { transform: translate(-10px, 8px) rotate(-1deg); }
+      40% { transform: translate(10px, -6px) rotate(1deg); }
+      50% { transform: translate(-8px, -4px) rotate(-0.8deg); }
+      60% { transform: translate(8px, 4px) rotate(0.8deg); }
+      70% { transform: translate(-5px, 3px) rotate(-0.5deg); }
+      80% { transform: translate(5px, -3px) rotate(0.5deg); }
+      90% { transform: translate(-2px, 2px) rotate(0deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes toxicPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(132, 204, 22, 0.8), 0 8px 0 #14532d; }
+      50% { box-shadow: 0 0 38px rgba(163, 230, 53, 1), 0 8px 0 #14532d; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .animate-active-team {
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .animate-shake {
+      animation: screenShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .toxic-card {
+      animation: toxicPulse 1.5s infinite;
+    }
+
+    /* Touch-First Tactile Press Feedback */
+    .cartoon-btn {
+      min-height: 52px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    }
+    .cartoon-btn:active:not(:disabled) {
+      transform: translateY(4px) scale(0.97);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.25) !important;
+      filter: brightness(0.96);
+    }
+
+    .food-card, .choice-card {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .food-card:active:not(.disabled-card), .choice-card:active:not(:disabled) {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    @keyframes armPulse {
+      0%, 100% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.85), 0 10px 0 rgba(15, 23, 42, 0.3); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(250, 204, 21, 0.35), 0 10px 0 rgba(15, 23, 42, 0.3); }
+    }
+    .armed-card {
+      animation: armPulse 1.1s infinite;
+      z-index: 20;
+    }
+
+    /* Tactile TV Screen Tap Ripple */
+    .touch-ripple {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(250, 204, 21, 0.45) 55%, rgba(250, 204, 21, 0) 75%);
+      animation: tvRipple 0.55s ease-out forwards;
+      z-index: 9999;
+    }
+    @keyframes tvRipple {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Editable team name input */
+    .team-name-input {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 0.6rem;
+      padding: 2px 6px;
+      min-height: 40px;
+      transition: all 0.2s;
+    }
+    .team-name-input:focus {
+      background: rgba(255, 255, 255, 0.38);
+      border-color: #fde047;
+      outline: none;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-900">
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- MAIN APPLICATION CONTAINER (16:9 TV Touchscreen Optimized) -->
+  <div id="app-wrapper" class="relative z-10 w-full max-w-[1680px] mx-auto px-3 sm:px-6 py-2 sm:py-3 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
+
+    <!-- TOP BAR: Part 1 / Part 2 Switcher, Round Badge & Persistent 4-Team Scoreboard -->
+    <header class="w-full flex flex-col xl:flex-row items-center justify-between gap-2.5 bg-white/95 backdrop-blur-md border-4 border-slate-900 rounded-3xl px-3 sm:px-4 py-2.5 shadow-cartoon">
+      <!-- Game Part Tabs & Round Counter -->
+      <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+        <!-- PART 1 / PART 2 TABS -->
+        <div class="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-2xl border-3 border-slate-900 shadow-sm">
+          <button
+            id="tab-part-1"
+            onclick="switchGamePart(1)"
+            class="cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-slate-950 cursor-pointer bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">
+            🍕 Part 1: Food Poison!
+          </button>
+          <button
+            id="tab-part-2"
+            onclick="switchGamePart(2)"
+            class="cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-transparent cursor-pointer bg-slate-800 text-slate-200">
+            🍽️ Part 2: Would You Like Some...?
+          </button>
+        </div>
+
+        <div class="bg-indigo-100 border-3 border-slate-900 rounded-2xl px-3.5 py-1.5 text-center shadow-sm">
+          <div class="text-[11px] font-black uppercase tracking-wider text-indigo-700">Round</div>
+          <div id="round-display" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-none">1</div>
+        </div>
+      </div>
+
+      <!-- PERSISTENT 4 TEAMS SCOREBOARD (Shared across Part 1 & Part 2) -->
+      <div id="teams-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full xl:w-auto flex-1 max-w-4xl">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </header>
+
+    <!-- DYNAMIC INSTRUCTION / PROMPT BANNER -->
+    <section id="status-banner" class="w-full">
+      <!-- Rendered dynamically based on active Game Part & Phase -->
+    </section>
+
+    <!-- CENTER STAGE: PART 1 (8 Food Cards) OR PART 2 (Yes, please. vs No, thank you.) -->
+    <main class="relative flex-1 flex flex-col items-center justify-center w-full my-auto gap-3">
+      <!-- PART 1 STAGE -->
+      <div id="part1-stage" class="w-full">
+        <div id="food-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 w-full">
+          <!-- 8 Food cards rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- PART 2 STAGE -->
+      <div id="part2-stage" class="hidden w-full flex-col items-center justify-center gap-4">
+        <div id="part2-choices-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 w-full max-w-6xl">
+          <!-- "Yes, please." vs "No, thank you." cards rendered dynamically by JS -->
+        </div>
+        <div id="part2-reveal-bar" class="w-full max-w-4xl flex justify-center">
+          <!-- Reveal button rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- TV TOUCHSCREEN PRIVACY CURTAIN OVERLAY (Part 1 Secret Selection) -->
+      <div id="privacy-curtain" class="hidden absolute inset-0 z-30 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border-6 border-amber-400 rounded-[2rem] p-6 flex-col items-center justify-center text-center text-white shadow-2xl">
+        <div class="text-6xl sm:text-7xl mb-3 animate-bounce">🙈🛡️</div>
+        <h2 id="curtain-title" class="font-display text-3xl sm:text-5xl font-bold text-amber-300 mb-2">
+          SCREEN SHIELDED FOR SECRET PICK!
+        </h2>
+        <p id="curtain-subtitle" class="text-lg sm:text-2xl font-bold text-indigo-100 max-w-2xl mb-6">
+          Make sure other teams cover their eyes before tapping below!
+        </p>
+        <button onclick="setPrivacyCurtain(false)" class="cartoon-btn bg-emerald-400 text-slate-950 font-display text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+          👆 Tap Here to Show Food Grid
+        </button>
+      </div>
+    </main>
+
+    <!-- BOTTOM-REACHABLE TV TOUCH DOCK (Audio, Tap Mode, Fullscreen & Part-Specific Controls) -->
+    <footer class="w-full bg-slate-900 text-white rounded-3xl px-3 sm:px-5 py-3 border-4 border-slate-800 shadow-cartoon flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left Group: Touch Mode, Fullscreen, Audio & Secret Peek -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-tap-mode" onclick="toggleTapMode()" class="cartoon-btn bg-amber-300 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+          👆 2-Tap Confirm: ON
+        </button>
+
+        <button id="btn-fullscreen" onclick="toggleFullscreen()" class="cartoon-btn bg-slate-700 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+          ⛶ Fullscreen
+        </button>
+
+        <div class="flex items-center gap-2 bg-slate-800 border-2 border-slate-700 rounded-2xl px-2.5 py-1">
+          <button id="btn-music-toggle" onclick="toggleMusic()" class="cartoon-btn bg-indigo-500 text-white font-display font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-xl border-2 border-slate-950 shadow-cartoon cursor-pointer">
+            🎵 Music: ON
+          </button>
+          <input
+            id="music-volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="55"
+            oninput="setMusicVolume(this.value)"
+            aria-label="Background Music Volume"
+            class="w-20 sm:w-24 h-8 accent-indigo-400 cursor-pointer"
+          />
+          <button id="btn-sound-toggle" onclick="toggleSound()" class="cartoon-btn bg-emerald-500 text-slate-950 font-display font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-xl border-2 border-slate-950 shadow-cartoon cursor-pointer">
+            🔊 SFX: ON
+          </button>
+        </div>
+
+        <button
+          id="btn-peek-secret"
+          onclick="togglePeekSecret()"
+          class="cartoon-btn bg-slate-800 text-amber-300 border-3 border-amber-400/70 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl shadow-cartoon cursor-pointer">
+          👁️ Peek Poison: OFF
+        </button>
+      </div>
+
+      <!-- Right Group: Part-Specific Round Controls + Reset Scores -->
+      <div id="part-controls-group" class="flex flex-wrap items-center justify-center gap-2">
+        <!-- Rendered dynamically by JS for Part 1 vs Part 2 -->
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & OVERLAYS                                                     -->
+  <!-- ===================================================================== -->
+
+  <!-- PART 1: POISON TRIGGERED DRAMATIC OVERLAY -->
+  <div id="poison-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="animate-pop bg-gradient-to-b from-lime-400 via-emerald-600 to-slate-900 border-8 border-slate-950 rounded-[2.5rem] max-w-2xl w-full p-6 sm:p-10 text-center text-white shadow-2xl relative overflow-hidden">
+      <div class="text-6xl sm:text-8xl mb-2 animate-bounce">☠️🤢☣️</div>
+      <h2 class="font-display text-4xl sm:text-6xl font-bold text-yellow-300 drop-shadow-[0_4px_0_rgba(0,0,0,0.8)] tracking-wide mb-3">
+        OH NO! FOOD POISON!
+      </h2>
+      <div id="poison-modal-food" class="inline-flex flex-col items-center gap-1 bg-slate-950/60 border-4 border-lime-300 rounded-2xl px-6 py-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span id="poison-food-emoji" class="text-5xl">🍕</span>
+          <span id="poison-food-name" class="font-display text-2xl sm:text-3xl font-bold text-lime-300">Pizza was POISONED!</span>
+        </div>
+        <div id="poison-culprits-text" class="text-base sm:text-lg font-extrabold text-amber-300">
+          🕵️ Secretly poisoned by: Team 2!
+        </div>
+      </div>
+      <p id="poison-eliminated-text" class="text-2xl sm:text-3xl font-black text-white bg-rose-600 border-4 border-slate-950 rounded-2xl py-3 px-5 mb-6 shadow-cartoon">
+        Team 1 is ELIMINATED from this round!
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="closePoisonModal()" class="cartoon-btn bg-yellow-400 text-slate-950 font-display text-2xl sm:text-3xl font-bold px-10 py-5 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+          Continue Round ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 1: ROUND WINNER CELEBRATION OVERLAY -->
+  <div id="winner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="animate-pop bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 border-8 border-slate-950 rounded-[2.5rem] max-w-2xl w-full p-6 sm:p-10 text-center text-slate-950 shadow-2xl">
+      <div class="text-6xl sm:text-8xl mb-2 animate-bounce">🏆🎉👑</div>
+      <div class="inline-block bg-slate-950 text-amber-300 font-black uppercase tracking-widest text-sm sm:text-base px-4 py-1 rounded-full mb-3">
+        Last Team Standing!
+      </div>
+      <h2 id="winner-title" class="font-display text-4xl sm:text-6xl font-bold text-slate-950 drop-shadow-[0_3px_0_rgba(255,255,255,0.8)] mb-4">
+        🏆 TEAM 1 WINS THE ROUND! 🏆
+      </h2>
+      <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-6">
+        +1 Point awarded to the scoreboard!
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="nextRound()" class="cartoon-btn bg-emerald-500 text-white font-display text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+          Next Round (Part 1) ➡️
+        </button>
+        <button onclick="switchGamePart(2)" class="cartoon-btn bg-indigo-600 text-white font-display text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+          Play Part 2 🍽️➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2: SAFE vs UNSAFE REVEAL OVERLAY -->
+  <div id="part2-result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="animate-pop bg-gradient-to-b from-amber-300 via-yellow-400 to-orange-400 border-8 border-slate-950 rounded-[2.5rem] max-w-3xl w-full p-6 sm:p-8 text-center text-slate-950 shadow-2xl relative overflow-hidden">
+      <div id="p2-result-emoji-banner" class="text-6xl sm:text-7xl mb-2 animate-bounce">🎉🛡️☠️</div>
+      <h2 id="p2-result-headline" class="font-display text-3xl sm:text-5xl font-bold text-slate-950 drop-shadow-[0_3px_0_rgba(255,255,255,0.85)] mb-4">
+        PART 2 — ROUND 1 RESULTS!
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <div class="bg-emerald-500 text-white border-4 border-slate-950 rounded-2xl p-4 shadow-cartoon">
+          <div class="text-xs font-black uppercase tracking-widest bg-slate-950/40 inline-block px-3 py-0.5 rounded-full mb-1">✅ SAFE (+1 POINT!)</div>
+          <div id="p2-safe-answer-label" class="font-display text-2xl sm:text-3xl font-bold">“Yes, please.”</div>
+          <div id="p2-safe-teams-list" class="text-base sm:text-lg font-extrabold text-emerald-100 mt-1">Team 1, Team 3</div>
+        </div>
+
+        <div class="bg-rose-600 text-white border-4 border-slate-950 rounded-2xl p-4 shadow-cartoon">
+          <div class="text-xs font-black uppercase tracking-widest bg-slate-950/40 inline-block px-3 py-0.5 rounded-full mb-1">☠️ UNSAFE! (0 POINTS)</div>
+          <div id="p2-unsafe-answer-label" class="font-display text-2xl sm:text-3xl font-bold">“No, thank you.”</div>
+          <div id="p2-unsafe-teams-list" class="text-base sm:text-lg font-extrabold text-rose-100 mt-1">Team 2, Team 4</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="closePart2ResultModal()" class="cartoon-btn bg-white text-slate-950 font-display text-xl sm:text-2xl font-bold px-7 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon cursor-pointer">
+          👀 View Board
+        </button>
+        <button onclick="part2NextRound()" class="cartoon-btn bg-emerald-500 text-white font-display text-2xl sm:text-3xl font-bold px-9 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+          Next Food ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 1 SAFE FOOD BURST TOAST -->
+  <div id="safe-toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none hidden">
+    <div class="animate-pop bg-emerald-500 text-white border-6 border-slate-950 rounded-3xl px-8 py-5 shadow-2xl text-center">
+      <div class="text-5xl sm:text-6xl mb-1">😋✨</div>
+      <div id="safe-toast-title" class="font-display text-3xl sm:text-5xl font-bold drop-shadow-[0_3px_0_rgba(0,0,0,0.4)]">
+        YUMMY! SAFE!
+      </div>
+      <div id="safe-toast-sub" class="text-lg sm:text-xl font-extrabold text-emerald-100 mt-1">
+        Team 1 survives!
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRM MODAL (Reset Scores) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="animate-pop bg-white border-6 border-slate-950 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-5xl mb-2">⚠️</div>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Reset All Scores?</h3>
+      <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+        This will set all 4 teams back to 0 points across Part 1 & Part 2.
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <button onclick="closeConfirmModal()" class="cartoon-btn bg-slate-200 text-slate-900 font-display font-bold text-xl px-7 py-4 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="confirmResetScores()" class="cartoon-btn bg-rose-500 text-white font-display font-bold text-xl px-7 py-4 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+          Yes, Reset Scores
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GAME DATA & CONFIGURATION (PART 1 & PART 2)
+    // =========================================================================
+    const FOOD_ITEMS = [
+      { id: 1, name: 'Pizza', emoji: '🍕', color: 'from-amber-100 to-orange-100', border: 'border-orange-500' },
+      { id: 2, name: 'Soup', emoji: '🍲', color: 'from-rose-100 to-red-100', border: 'border-rose-500' },
+      { id: 3, name: 'Rice', emoji: '🍚', color: 'from-sky-100 to-blue-100', border: 'border-sky-500' },
+      { id: 4, name: 'Steak', emoji: '🥩', color: 'from-red-100 to-amber-100', border: 'border-red-600' },
+      { id: 5, name: 'Dumplings', emoji: '🥟', color: 'from-yellow-100 to-amber-100', border: 'border-amber-500' },
+      { id: 6, name: 'Noodles', emoji: '🍜', color: 'from-orange-100 to-yellow-100', border: 'border-orange-600' },
+      { id: 7, name: 'Sandwiches', emoji: '🥪', color: 'from-emerald-100 to-teal-100', border: 'border-emerald-500' },
+      { id: 8, name: 'French Fries', emoji: '🍟', color: 'from-yellow-100 to-orange-100', border: 'border-yellow-500' }
+    ];
+
+    const PART2_FOOD_DECK = [
+      { word: 'pizza', emoji: '🍕', color: 'from-amber-200 to-orange-200' },
+      { word: 'soup', emoji: '🍲', color: 'from-rose-200 to-red-200' },
+      { word: 'rice', emoji: '🍚', color: 'from-sky-200 to-blue-200' },
+      { word: 'steak', emoji: '🥩', color: 'from-red-200 to-amber-200' },
+      { word: 'dumplings', emoji: '🥟', color: 'from-yellow-200 to-amber-200' },
+      { word: 'noodles', emoji: '🍜', color: 'from-orange-200 to-yellow-200' },
+      { word: 'sandwiches', emoji: '🥪', color: 'from-emerald-200 to-teal-200' },
+      { word: 'french fries', emoji: '🍟', color: 'from-yellow-200 to-orange-200' },
+      { word: 'ice cream', emoji: '🍨', color: 'from-pink-200 to-purple-200' },
+      { word: 'apple juice', emoji: '🧃', color: 'from-lime-200 to-emerald-200' },
+      { word: 'chocolate cake', emoji: '🍰', color: 'from-amber-200 to-rose-200' },
+      { word: 'broccoli', emoji: '🥦', color: 'from-green-200 to-emerald-200' },
+      { word: 'fried chicken', emoji: '🍗', color: 'from-orange-200 to-amber-200' },
+      { word: 'water', emoji: '💧', color: 'from-cyan-200 to-sky-200' },
+      { word: 'spaghetti', emoji: '🍝', color: 'from-red-200 to-orange-200' },
+      { word: 'sushi', emoji: '🍣', color: 'from-rose-200 to-pink-200' }
+    ];
+
+    const TEAM_STYLES = [
+      { bg: 'bg-rose-500', lightBg: 'bg-rose-50', border: 'border-rose-600', text: 'text-rose-600', badge: 'bg-rose-700' },
+      { bg: 'bg-sky-500', lightBg: 'bg-sky-50', border: 'border-sky-600', text: 'text-sky-600', badge: 'bg-sky-700' },
+      { bg: 'bg-emerald-500', lightBg: 'bg-emerald-50', border: 'border-emerald-600', text: 'text-emerald-600', badge: 'bg-emerald-700' },
+      { bg: 'bg-amber-500', lightBg: 'bg-amber-50', border: 'border-amber-600', text: 'text-amber-600', badge: 'bg-amber-700' }
+    ];
+
+    // =========================================================================
+    // 2. UNIFIED GAME STATE (SHARED TEAMS & SCORES + PART 1 & PART 2 STATE)
+    // =========================================================================
+    let state = {
+      activePart: 1, // 1 = FOOD POISON!, 2 = WOULD YOU LIKE SOME...?
+      teams: [
+        { id: 0, name: 'Team 1', score: 0, eliminated: false, p2Choice: null },
+        { id: 1, name: 'Team 2', score: 0, eliminated: false, p2Choice: null },
+        { id: 2, name: 'Team 3', score: 0, eliminated: false, p2Choice: null },
+        { id: 3, name: 'Team 4', score: 0, eliminated: false, p2Choice: null }
+      ],
+      // Shared Touchscreen & Audio Settings
+      soundEnabled: true,
+      musicEnabled: true,
+      musicVolume: 0.55,
+      peeking: false,
+      twoTapConfirm: true,
+
+      // PART 1 STATE ("FOOD POISON!")
+      round: 1,
+      phase: 'SECRET_SELECT', // 'SECRET_SELECT' | 'PLAYING' | 'ROUND_OVER'
+      currentTurnIndex: 0,
+      startingTeamIndex: 0,
+      secretStepTeamIndex: 0,
+      teamPoisons: [null, null, null, null],
+      revealedPoisonFoodIds: [],
+      eatenFoodIds: [],
+      secretJustPickedFlash: false,
+      armedFoodId: null,
+      privacyCurtainActive: false,
+      pendingSecretFoodId: null,
+
+      // PART 2 STATE ("WOULD YOU LIKE SOME...?")
+      p2Round: 1,
+      p2Phase: 'CHOOSING', // 'CHOOSING' | 'REVEALED'
+      p2FoodIndex: 0,
+      p2SafeAnswer: 'YES', // 'YES' | 'NO' — one is safe (+1 pt), the other is unsafe (0 pts)
+      p2ActiveTeamIndex: 0,
+      p2StartingTeamIndex: 0,
+      p2ArmedChoice: null
+    };
+
+    // =========================================================================
+    // 3. WEB AUDIO API SOUND SYNTHESIZER & DYNAMIC BACKGROUND MUSIC
+    // =========================================================================
+    let audioCtx = null;
+    let musicMasterGain = null;
+    let musicLoopTimer = null;
+    let musicStep = 0;
+    let musicStarted = false;
+    let musicDuckTimeout = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+          musicMasterGain = audioCtx.createGain();
+          musicMasterGain.gain.setValueAtTime(state.musicEnabled ? state.musicVolume * 0.35 : 0, audioCtx.currentTime);
+          musicMasterGain.connect(audioCtx.destination);
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (state.musicEnabled && !musicStarted) {
+        startBackgroundMusic();
+      }
+    }
+
+    function duckMusicTemporarily(durationMs = 1200) {
+      if (!audioCtx || !musicMasterGain || !state.musicEnabled) return;
+      const now = audioCtx.currentTime;
+      const targetGain = state.musicVolume * 0.35;
+      musicMasterGain.gain.cancelScheduledValues(now);
+      musicMasterGain.gain.setValueAtTime(musicMasterGain.gain.value, now);
+      musicMasterGain.gain.linearRampToValueAtTime(targetGain * 0.12, now + 0.08);
+
+      clearTimeout(musicDuckTimeout);
+      musicDuckTimeout = setTimeout(() => {
+        if (!audioCtx || !musicMasterGain || !state.musicEnabled) return;
+        const t = audioCtx.currentTime;
+        musicMasterGain.gain.cancelScheduledValues(t);
+        musicMasterGain.gain.linearRampToValueAtTime(state.musicVolume * 0.35, t + 0.35);
+      }, durationMs);
+    }
+
+    function playMusicNote(freq, duration, type = 'triangle', volume = 0.25, delay = 0) {
+      if (!audioCtx || !musicMasterGain || !state.musicEnabled || !freq) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(musicMasterGain);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playPercussionHit(kind = 'hat') {
+      if (!audioCtx || !musicMasterGain || !state.musicEnabled) return;
+      const now = audioCtx.currentTime;
+
+      if (kind === 'kick') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(135, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+        gain.gain.setValueAtTime(0.38, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(musicMasterGain);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      } else {
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.045);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(kind === 'snare' ? 1800 : 5200, now);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(kind === 'snare' ? 0.16 : 0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(musicMasterGain);
+        noise.start(now);
+      }
+    }
+
+    function tickMusicSequencer() {
+      if (!state.musicEnabled) {
+        musicStarted = false;
+        return;
+      }
+      if (!audioCtx) return;
+
+      let stepIntervalMs = 215;
+
+      if (state.activePart === 1 && state.phase === 'SECRET_SELECT') {
+        stepIntervalMs = 240;
+        const spyMelody = [
+          440.00, 0,      493.88, 523.25,
+          493.88, 0,      440.00, 0,
+          415.30, 0,      440.00, 523.25,
+          587.33, 523.25, 493.88, 0
+        ];
+        const spyBass = [
+          110.00, 0, 164.81, 0,
+          110.00, 0, 164.81, 0,
+          103.83, 0, 164.81, 0,
+          110.00, 0, 130.81, 146.83
+        ];
+        const idx = musicStep % 16;
+        if (spyMelody[idx]) {
+          playMusicNote(spyMelody[idx], 0.14, 'triangle', 0.24);
+          playMusicNote(spyMelody[idx] * 2, 0.07, 'sine', 0.06);
+        }
+        if (spyBass[idx]) {
+          playMusicNote(spyBass[idx], 0.18, 'sine', 0.30);
+        }
+        if (idx % 4 === 0) playPercussionHit('kick');
+        if (idx % 2 === 1) playPercussionHit('hat');
+      } else if ((state.activePart === 1 && state.phase === 'PLAYING') || (state.activePart === 2 && state.p2Phase === 'CHOOSING')) {
+        const tensionBoost = state.activePart === 1
+          ? (state.eatenFoodIds.length * 7) + (state.teams.filter(t => t.eliminated).length * 12)
+          : (state.teams.filter(t => t.p2Choice !== null).length * 10);
+        stepIntervalMs = Math.max(150, 210 - tensionBoost);
+
+        const gameMelody = [
+          523.25, 0,      659.25, 783.99,
+          880.00, 783.99, 659.25, 0,
+          587.33, 0,      783.99, 659.25,
+          523.25, 587.33, 659.25, 0
+        ];
+        const gameBass = [
+          130.81, 0, 196.00, 0,
+          174.61, 0, 220.00, 0,
+          196.00, 0, 246.94, 0,
+          130.81, 0, 196.00, 164.81
+        ];
+        const idx = musicStep % 16;
+        if (gameMelody[idx]) {
+          playMusicNote(gameMelody[idx], 0.16, 'triangle', 0.26);
+          playMusicNote(gameMelody[idx] * 2, 0.09, 'sine', 0.08);
+        }
+        if (gameBass[idx]) {
+          playMusicNote(gameBass[idx], 0.20, 'sine', 0.34);
+        }
+        if (idx % 4 === 0) playPercussionHit('kick');
+        if (idx % 4 === 2) playPercussionHit('snare');
+        if (idx % 2 === 1) playPercussionHit('hat');
+      } else {
+        stepIntervalMs = 240;
+        const winArp = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 587.33, 783.99];
+        const idx = musicStep % 8;
+        playMusicNote(winArp[idx], 0.22, 'triangle', 0.18);
+        if (idx % 4 === 0) playMusicNote(130.81, 0.35, 'sine', 0.22);
+      }
+
+      musicStep++;
+      musicLoopTimer = setTimeout(tickMusicSequencer, stepIntervalMs);
+    }
+
+    function startBackgroundMusic() {
+      if (musicStarted) return;
+      musicStarted = true;
+      clearTimeout(musicLoopTimer);
+      tickMusicSequencer();
+    }
+
+    function stopBackgroundMusic() {
+      musicStarted = false;
+      clearTimeout(musicLoopTimer);
+    }
+
+    function toggleMusic() {
+      state.musicEnabled = !state.musicEnabled;
+      const btn = document.getElementById('btn-music-toggle');
+      if (state.musicEnabled) {
+        btn.textContent = '🎵 Music: ON';
+        btn.classList.remove('bg-slate-400', 'text-slate-900');
+        btn.classList.add('bg-indigo-500', 'text-white');
+        initAudio();
+        if (audioCtx && musicMasterGain) {
+          musicMasterGain.gain.setValueAtTime(state.musicVolume * 0.35, audioCtx.currentTime);
+        }
+        startBackgroundMusic();
+      } else {
+        btn.textContent = '🔇 Music: OFF';
+        btn.classList.remove('bg-indigo-500', 'text-white');
+        btn.classList.add('bg-slate-400', 'text-slate-900');
+        if (audioCtx && musicMasterGain) {
+          musicMasterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+        }
+        stopBackgroundMusic();
+      }
+    }
+
+    function setMusicVolume(val) {
+      state.musicVolume = Math.max(0, Math.min(1, Number(val) / 100));
+      if (state.musicVolume > 0 && !state.musicEnabled) {
+        toggleMusic();
+        return;
+      }
+      if (audioCtx && musicMasterGain && state.musicEnabled) {
+        musicMasterGain.gain.setValueAtTime(state.musicVolume * 0.35, audioCtx.currentTime);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'm' || e.key === 'M') {
+        toggleMusic();
+      }
+    });
+
+    ['pointerdown', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (state.musicEnabled && !musicStarted) {
+          initAudio();
+        }
+      }, { once: true });
+    });
+
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'lock') {
+          [440, 660].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.15);
+          });
+        } else if (type === 'safe') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.22, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.26);
+          });
+        } else if (type === 'poison') {
+          duckMusicTemporarily(1150);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.linearRampToValueAtTime(290, now + 0.18);
+          osc.frequency.linearRampToValueAtTime(310, now + 0.32);
+          osc.frequency.exponentialRampToValueAtTime(75, now + 0.95);
+          gain.gain.setValueAtTime(0.32, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.98);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.0);
+        } else if (type === 'win') {
+          duckMusicTemporarily(1600);
+          const melody = [
+            { f: 523.25, t: 0, d: 0.14 },
+            { f: 659.25, t: 0.14, d: 0.14 },
+            { f: 783.99, t: 0.28, d: 0.14 },
+            { f: 1046.50, t: 0.44, d: 0.35 },
+            { f: 783.99, t: 0.80, d: 0.14 },
+            { f: 1046.50, t: 0.96, d: 0.55 }
+          ];
+          melody.forEach(n => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.26, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.02);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('btn-sound-toggle');
+      if (state.soundEnabled) {
+        btn.textContent = '🔊 SFX: ON';
+        btn.classList.remove('bg-slate-400', 'text-slate-900');
+        btn.classList.add('bg-emerald-500', 'text-slate-950');
+        playSound('click');
+      } else {
+        btn.textContent = '🔇 SFX: OFF';
+        btn.classList.remove('bg-emerald-500');
+        btn.classList.add('bg-slate-400', 'text-slate-900');
+      }
+    }
+
+    // =========================================================================
+    // 4. TV TOUCHSCREEN INTERACTION HELPERS & PART SWITCHING
+    // =========================================================================
+    document.addEventListener('pointerdown', (e) => {
+      const ripple = document.createElement('span');
+      ripple.className = 'touch-ripple';
+      const size = 110;
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 580);
+    }, { passive: true });
+
+    function switchGamePart(partNum) {
+      playSound('click');
+      closeAllModals();
+      stopConfetti();
+      state.activePart = partNum;
+      state.peeking = false;
+      state.armedFoodId = null;
+      state.p2ArmedChoice = null;
+      state.privacyCurtainActive = false;
+
+      if (partNum === 2 && !state.p2SafeAnswer) {
+        assignRandomPart2SafeOutcome();
+      }
+      renderAll();
+    }
+
+    function toggleTapMode() {
+      playSound('click');
+      state.twoTapConfirm = !state.twoTapConfirm;
+      state.armedFoodId = null;
+      state.p2ArmedChoice = null;
+      const btn = document.getElementById('btn-tap-mode');
+      if (state.twoTapConfirm) {
+        btn.textContent = '👆 2-Tap Confirm: ON';
+        btn.classList.remove('bg-slate-300');
+        btn.classList.add('bg-amber-300');
+      } else {
+        btn.textContent = '⚡ 1-Tap Instant: ON';
+        btn.classList.remove('bg-amber-300');
+        btn.classList.add('bg-slate-300');
+      }
+      renderAll();
+    }
+
+    function toggleFullscreen() {
+      playSound('click');
+      const btn = document.getElementById('btn-fullscreen');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btn.textContent = '🡼 Exit Fullscreen';
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.textContent = '⛶ Fullscreen';
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('btn-fullscreen');
+      if (btn) {
+        btn.textContent = document.fullscreenElement ? '🡼 Exit Fullscreen' : '⛶ Fullscreen';
+      }
+    });
+
+    function setPrivacyCurtain(show) {
+      playSound('click');
+      state.privacyCurtainActive = show;
+      renderAll();
+    }
+
+    function togglePeekSecret() {
+      playSound('click');
+      state.peeking = !state.peeking;
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. PART 1 GAME LOGIC ("FOOD POISON!" — All 4 Teams Poison 1 Food)
+    // =========================================================================
+    function getPoisonersForFood(foodId) {
+      const poisoners = [];
+      state.teamPoisons.forEach((pId, teamIdx) => {
+        if (pId === foodId) {
+          poisoners.push(state.teams[teamIdx]);
+        }
+      });
+      return poisoners;
+    }
+
+    function isFoodPoisoned(foodId) {
+      return state.teamPoisons.includes(foodId);
+    }
+
+    function allTeamsPoisonSelected() {
+      return state.teamPoisons.every(p => p !== null);
+    }
+
+    function randomizeAllPoisons() {
+      playSound('lock');
+      const available = FOOD_ITEMS.filter(f => !state.eatenFoodIds.includes(f.id));
+      const pool = available.length > 0 ? available : FOOD_ITEMS;
+      state.teamPoisons = state.teams.map(() => pool[Math.floor(Math.random() * pool.length)].id);
+      state.secretStepTeamIndex = 4;
+      state.revealedPoisonFoodIds = [];
+      state.secretJustPickedFlash = true;
+      renderAll();
+      setTimeout(() => {
+        state.secretJustPickedFlash = false;
+        renderFoodGrid();
+      }, 900);
+    }
+
+    function selectSecretStepTeam(teamIdx) {
+      playSound('click');
+      state.secretStepTeamIndex = teamIdx;
+      state.pendingSecretFoodId = state.teamPoisons[teamIdx];
+      renderAll();
+    }
+
+    function enterSecretSelection(keepBoardState = false) {
+      playSound('click');
+      state.activePart = 1;
+      state.phase = 'SECRET_SELECT';
+      state.secretStepTeamIndex = 0;
+      state.teamPoisons = [null, null, null, null];
+      state.revealedPoisonFoodIds = [];
+      state.armedFoodId = null;
+      state.pendingSecretFoodId = null;
+      state.privacyCurtainActive = false;
+      state.peeking = false;
+      if (!keepBoardState) {
+        state.eatenFoodIds = [];
+        state.teams.forEach(t => t.eliminated = false);
+      }
+      renderAll();
+    }
+
+    function startRound() {
+      const available = FOOD_ITEMS.filter(f => !state.eatenFoodIds.includes(f.id));
+      const pool = available.length > 0 ? available : FOOD_ITEMS;
+      state.teamPoisons = state.teamPoisons.map(p =>
+        p !== null ? p : pool[Math.floor(Math.random() * pool.length)].id
+      );
+
+      playSound('lock');
+      state.phase = 'PLAYING';
+      state.secretStepTeamIndex = 4;
+      state.revealedPoisonFoodIds = [];
+      state.secretJustPickedFlash = false;
+      state.armedFoodId = null;
+      state.pendingSecretFoodId = null;
+      state.privacyCurtainActive = false;
+      state.peeking = false;
+
+      if (state.teams[state.currentTurnIndex].eliminated) {
+        advanceToNextSurvivingTeam();
+      }
+      renderAll();
+    }
+
+    function resetRound() {
+      playSound('click');
+      closeAllModals();
+      stopConfetti();
+      state.eatenFoodIds = [];
+      state.teamPoisons = [null, null, null, null];
+      state.revealedPoisonFoodIds = [];
+      state.secretStepTeamIndex = 0;
+      state.armedFoodId = null;
+      state.pendingSecretFoodId = null;
+      state.privacyCurtainActive = false;
+      state.peeking = false;
+      state.teams.forEach(t => t.eliminated = false);
+      state.currentTurnIndex = state.startingTeamIndex;
+      state.phase = 'SECRET_SELECT';
+      renderAll();
+    }
+
+    function nextRound() {
+      playSound('click');
+      closeAllModals();
+      stopConfetti();
+      state.round += 1;
+      state.startingTeamIndex = (state.startingTeamIndex + 1) % state.teams.length;
+      state.currentTurnIndex = state.startingTeamIndex;
+      state.eatenFoodIds = [];
+      state.teamPoisons = [null, null, null, null];
+      state.revealedPoisonFoodIds = [];
+      state.secretStepTeamIndex = 0;
+      state.armedFoodId = null;
+      state.pendingSecretFoodId = null;
+      state.privacyCurtainActive = false;
+      state.peeking = false;
+      state.teams.forEach(t => t.eliminated = false);
+      state.phase = 'SECRET_SELECT';
+      renderAll();
+    }
+
+    function lockInPendingSecretAndAdvance() {
+      const targetTeamIdx = state.secretStepTeamIndex < 4 ? state.secretStepTeamIndex : 3;
+      if (state.pendingSecretFoodId === null) return;
+
+      playSound('lock');
+      state.teamPoisons[targetTeamIdx] = state.pendingSecretFoodId;
+      state.pendingSecretFoodId = null;
+      state.secretJustPickedFlash = true;
+
+      let nextStep = 4;
+      for (let i = 1; i <= 4; i++) {
+        const candidate = (targetTeamIdx + i) % 4;
+        if (state.teamPoisons[candidate] === null) {
+          nextStep = candidate;
+          break;
+        }
+      }
+      state.secretStepTeamIndex = nextStep;
+      renderAll();
+
+      setTimeout(() => {
+        state.secretJustPickedFlash = false;
+        renderBanner();
+      }, 900);
+    }
+
+    function handleFoodClick(foodId) {
+      if (state.phase === 'SECRET_SELECT') {
+        if (state.eatenFoodIds.includes(foodId)) return;
+        const targetTeamIdx = state.secretStepTeamIndex < 4 ? state.secretStepTeamIndex : 3;
+
+        if (state.twoTapConfirm) {
+          if (state.pendingSecretFoodId !== foodId) {
+            playSound('click');
+            state.pendingSecretFoodId = foodId;
+            renderAll();
+            return;
+          }
+          lockInPendingSecretAndAdvance();
+          return;
+        }
+
+        playSound('lock');
+        state.teamPoisons[targetTeamIdx] = foodId;
+        state.pendingSecretFoodId = null;
+        state.secretJustPickedFlash = true;
+
+        let nextStep = 4;
+        for (let i = 1; i <= 4; i++) {
+          const candidate = (targetTeamIdx + i) % 4;
+          if (state.teamPoisons[candidate] === null) {
+            nextStep = candidate;
+            break;
+          }
+        }
+        state.secretStepTeamIndex = nextStep;
+        renderAll();
+
+        setTimeout(() => {
+          state.secretJustPickedFlash = false;
+          renderBanner();
+        }, 900);
+        return;
+      }
+
+      if (state.phase === 'PLAYING') {
+        if (state.eatenFoodIds.includes(foodId)) return;
+        if (state.revealedPoisonFoodIds.includes(foodId)) return;
+
+        if (state.twoTapConfirm && state.armedFoodId !== foodId) {
+          playSound('click');
+          state.armedFoodId = foodId;
+          renderFoodGrid();
+          return;
+        }
+
+        state.armedFoodId = null;
+        const activeTeam = state.teams[state.currentTurnIndex];
+        const foodObj = FOOD_ITEMS.find(f => f.id === foodId);
+
+        if (isFoodPoisoned(foodId)) {
+          playSound('poison');
+          state.revealedPoisonFoodIds.push(foodId);
+          activeTeam.eliminated = true;
+
+          const poisoners = getPoisonersForFood(foodId);
+          const poisonerNames = poisoners.map(t => t.name).join(' & ');
+
+          const wrapper = document.getElementById('app-wrapper');
+          wrapper.classList.remove('animate-shake');
+          void wrapper.offsetWidth;
+          wrapper.classList.add('animate-shake');
+
+          renderAll();
+
+          document.getElementById('poison-food-emoji').textContent = foodObj.emoji;
+          document.getElementById('poison-food-name').textContent = `${foodObj.name} was POISONED!`;
+          document.getElementById('poison-culprits-text').textContent = `🕵️ Secretly poisoned by: ${poisonerNames}!`;
+          document.getElementById('poison-eliminated-text').textContent = `${activeTeam.name} is ELIMINATED from this round!`;
+          const modal = document.getElementById('poison-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          playSound('safe');
+          state.eatenFoodIds.push(foodId);
+          showSafeToast(foodObj.name, activeTeam.name);
+
+          const survivingTeams = state.teams.filter(t => !t.eliminated);
+          if (survivingTeams.length === 1) {
+            declareRoundWinner(survivingTeams[0]);
+            return;
+          }
+
+          advanceToNextSurvivingTeam();
+          renderAll();
+        }
+      }
+    }
+
+    function closePoisonModal() {
+      playSound('click');
+      const modal = document.getElementById('poison-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+      const survivingTeams = state.teams.filter(t => !t.eliminated);
+      if (survivingTeams.length === 1) {
+        declareRoundWinner(survivingTeams[0]);
+      } else {
+        advanceToNextSurvivingTeam();
+        renderAll();
+      }
+    }
+
+    function advanceToNextSurvivingTeam() {
+      for (let i = 1; i <= state.teams.length; i++) {
+        const nextIdx = (state.currentTurnIndex + i) % state.teams.length;
+        if (!state.teams[nextIdx].eliminated) {
+          state.currentTurnIndex = nextIdx;
+          return;
+        }
+      }
+    }
+
+    function declareRoundWinner(winnerTeam) {
+      state.phase = 'ROUND_OVER';
+      winnerTeam.score += 1;
+      renderAll();
+      playSound('win');
+      launchConfetti();
+
+      document.getElementById('winner-title').textContent = `🏆 ${winnerTeam.name.toUpperCase()} WINS THE ROUND! 🏆`;
+      const modal = document.getElementById('winner-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    let safeToastTimeout = null;
+    function showSafeToast(foodName, teamName) {
+      const toast = document.getElementById('safe-toast');
+      document.getElementById('safe-toast-title').textContent = `YUMMY! ${foodName.toUpperCase()} IS SAFE!`;
+      document.getElementById('safe-toast-sub').textContent = `${teamName} survives!`;
+      toast.classList.remove('hidden');
+
+      clearTimeout(safeToastTimeout);
+      safeToastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 1150);
+    }
+
+    // =========================================================================
+    // 6. PART 2 GAME LOGIC ("WOULD YOU LIKE SOME...?" — Yes, please. / No, thank you.)
+    // =========================================================================
+    function assignRandomPart2SafeOutcome() {
+      state.p2SafeAnswer = Math.random() < 0.5 ? 'YES' : 'NO';
+    }
+
+    function handleTeamCardTap(teamIndex) {
+      if (state.activePart === 1) {
+        if (state.phase !== 'PLAYING') return;
+        if (state.teams[teamIndex].eliminated) return;
+        playSound('click');
+        state.currentTurnIndex = teamIndex;
+        state.armedFoodId = null;
+        renderAll();
+      } else {
+        if (state.p2Phase !== 'CHOOSING') return;
+        playSound('click');
+        state.p2ActiveTeamIndex = teamIndex;
+        state.p2ArmedChoice = null;
+        renderAll();
+      }
+    }
+
+    function handlePart2AnswerTap(choice) {
+      if (state.p2Phase !== 'CHOOSING') return;
+
+      if (state.twoTapConfirm && state.p2ArmedChoice !== choice) {
+        playSound('click');
+        state.p2ArmedChoice = choice;
+        renderPart2Choices();
+        return;
+      }
+
+      playSound('lock');
+      state.p2ArmedChoice = null;
+      state.teams[state.p2ActiveTeamIndex].p2Choice = choice;
+
+      for (let i = 1; i <= 4; i++) {
+        const nextIdx = (state.p2ActiveTeamIndex + i) % 4;
+        if (state.teams[nextIdx].p2Choice === null) {
+          state.p2ActiveTeamIndex = nextIdx;
+          renderAll();
+          return;
+        }
+      }
+
+      renderAll();
+    }
+
+    function revealPart2Outcome() {
+      if (state.p2Phase !== 'CHOOSING') return;
+      state.p2Phase = 'REVEALED';
+      state.p2ArmedChoice = null;
+      state.peeking = false;
+
+      const safeTeams = [];
+      const unsafeTeams = [];
+
+      state.teams.forEach(team => {
+        if (team.p2Choice === state.p2SafeAnswer) {
+          team.score += 1;
+          safeTeams.push(team);
+        } else if (team.p2Choice !== null) {
+          unsafeTeams.push(team);
+        }
+      });
+
+      renderAll();
+
+      const safeLabel = state.p2SafeAnswer === 'YES' ? '“Yes, please.”' : '“No, thank you.”';
+      const unsafeLabel = state.p2SafeAnswer === 'YES' ? '“No, thank you.”' : '“Yes, please.”';
+
+      document.getElementById('p2-result-headline').textContent = `PART 2 — ROUND ${state.p2Round} RESULTS!`;
+      document.getElementById('p2-safe-answer-label').textContent = safeLabel;
+      document.getElementById('p2-unsafe-answer-label').textContent = unsafeLabel;
+
+      document.getElementById('p2-safe-teams-list').textContent =
+        safeTeams.length > 0
+          ? `🏆 ${safeTeams.map(t => t.name).join(', ')} (+1 pt)`
+          : 'Nobody picked the safe answer!';
+
+      document.getElementById('p2-unsafe-teams-list').textContent =
+        unsafeTeams.length > 0
+          ? `💥 ${unsafeTeams.map(t => t.name).join(', ')}`
+          : 'Nobody got caught!';
+
+      if (safeTeams.length > 0) {
+        playSound('win');
+        launchConfetti();
+        document.getElementById('p2-result-emoji-banner').textContent = '🎉🛡️🏆';
+      } else {
+        playSound('poison');
+        document.getElementById('p2-result-emoji-banner').textContent = '☠️😱💥';
+        const wrapper = document.getElementById('app-wrapper');
+        wrapper.classList.remove('animate-shake');
+        void wrapper.offsetWidth;
+        wrapper.classList.add('animate-shake');
+      }
+
+      const modal = document.getElementById('part2-result-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePart2ResultModal() {
+      playSound('click');
+      const modal = document.getElementById('part2-result-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function part2CycleFood() {
+      playSound('click');
+      state.p2FoodIndex = (state.p2FoodIndex + 1) % PART2_FOOD_DECK.length;
+      renderBanner();
+    }
+
+    function part2ResetRound() {
+      playSound('click');
+      closeAllModals();
+      stopConfetti();
+      state.p2Phase = 'CHOOSING';
+      state.p2ArmedChoice = null;
+      state.peeking = false;
+      state.teams.forEach(t => t.p2Choice = null);
+      state.p2ActiveTeamIndex = state.p2StartingTeamIndex;
+      assignRandomPart2SafeOutcome();
+      renderAll();
+    }
+
+    function part2NextRound() {
+      playSound('click');
+      closeAllModals();
+      stopConfetti();
+      state.p2Round += 1;
+      state.p2FoodIndex = (state.p2FoodIndex + 1) % PART2_FOOD_DECK.length;
+      state.p2StartingTeamIndex = (state.p2StartingTeamIndex + 1) % 4;
+      state.p2ActiveTeamIndex = state.p2StartingTeamIndex;
+      state.p2Phase = 'CHOOSING';
+      state.p2ArmedChoice = null;
+      state.peeking = false;
+      state.teams.forEach(t => t.p2Choice = null);
+      assignRandomPart2SafeOutcome();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. SHARED SCOREBOARD & MODAL CONTROLS
+    // =========================================================================
+    function updateTeamName(teamIndex, newName) {
+      const trimmed = newName.trim();
+      state.teams[teamIndex].name = trimmed || `Team ${teamIndex + 1}`;
+      renderAll();
+    }
+
+    function requestResetScores() {
+      playSound('click');
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetScores() {
+      closeConfirmModal();
+      closeAllModals();
+      stopConfetti();
+
+      // Reset Part 1
+      state.round = 1;
+      state.startingTeamIndex = 0;
+      state.currentTurnIndex = 0;
+      state.eatenFoodIds = [];
+      state.teamPoisons = [null, null, null, null];
+      state.revealedPoisonFoodIds = [];
+      state.secretStepTeamIndex = 0;
+      state.phase = 'SECRET_SELECT';
+
+      // Reset Part 2
+      state.p2Round = 1;
+      state.p2StartingTeamIndex = 0;
+      state.p2ActiveTeamIndex = 0;
+      state.p2Phase = 'CHOOSING';
+      state.p2ArmedChoice = null;
+      assignRandomPart2SafeOutcome();
+
+      state.teams.forEach((t) => {
+        t.score = 0;
+        t.eliminated = false;
+        t.p2Choice = null;
+      });
+      playSound('lock');
+      renderAll();
+    }
+
+    function closeAllModals() {
+      ['poison-modal', 'winner-modal', 'part2-result-modal', 'confirm-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+    }
+
+    // =========================================================================
+    // 8. UI RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('round-display').textContent = state.activePart === 1 ? state.round : state.p2Round;
+
+      // Update Top Part Switcher Tabs
+      const tab1 = document.getElementById('tab-part-1');
+      const tab2 = document.getElementById('tab-part-2');
+      if (state.activePart === 1) {
+        tab1.className = 'cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-slate-950 cursor-pointer bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950';
+        tab2.className = 'cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-transparent cursor-pointer bg-slate-800 text-slate-200';
+        document.getElementById('part1-stage').classList.remove('hidden');
+        document.getElementById('part2-stage').classList.add('hidden');
+        document.getElementById('part2-stage').classList.remove('flex');
+      } else {
+        tab1.className = 'cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-transparent cursor-pointer bg-slate-800 text-slate-200';
+        tab2.className = 'cartoon-btn font-display font-bold text-sm sm:text-base lg:text-lg px-3.5 sm:px-4 py-2 rounded-xl border-2 border-slate-950 cursor-pointer bg-gradient-to-r from-sky-400 to-indigo-500 text-white';
+        document.getElementById('part1-stage').classList.add('hidden');
+        document.getElementById('part2-stage').classList.remove('hidden');
+        document.getElementById('part2-stage').classList.add('flex');
+      }
+
+      renderTeams();
+      renderBanner();
+      if (state.activePart === 1) {
+        renderFoodGrid();
+        renderPrivacyCurtain();
+      } else {
+        renderPart2Choices();
+        renderPart2RevealBar();
+      }
+      renderFooterControls();
+    }
+
+    function renderPrivacyCurtain() {
+      const curtain = document.getElementById('privacy-curtain');
+      if (!curtain) return;
+      if (state.activePart === 1 && state.phase === 'SECRET_SELECT' && state.privacyCurtainActive) {
+        const activeTeam = state.secretStepTeamIndex < 4 ? state.teams[state.secretStepTeamIndex] : null;
+        document.getElementById('curtain-title').textContent = activeTeam
+          ? `🙈 SCREEN SHIELDED FOR ${activeTeam.name.toUpperCase()}!`
+          : '🙈 SCREEN SHIELDED!';
+        document.getElementById('curtain-subtitle').textContent = activeTeam
+          ? `Other teams: Cover your eyes! ${activeTeam.name}, tap below to pick your secret poison food.`
+          : 'Tap below to reveal the food board.';
+        curtain.classList.remove('hidden');
+        curtain.classList.add('flex');
+      } else {
+        curtain.classList.add('hidden');
+        curtain.classList.remove('flex');
+      }
+    }
+
+    function renderTeams() {
+      const container = document.getElementById('teams-container');
+      container.innerHTML = state.teams.map((team, index) => {
+        const style = TEAM_STYLES[index];
+        let cardClasses = `${style.bg} text-white border-4 border-slate-900 rounded-2xl px-3 py-2 transition-all relative `;
+        let badgeHtml = '';
+        let hintHtml = '';
+
+        if (state.activePart === 1) {
+          const isCurrentTurn = state.phase === 'PLAYING' && state.currentTurnIndex === index && !team.eliminated;
+          const isSecretPicker = state.phase === 'SECRET_SELECT' && state.secretStepTeamIndex === index;
+          const hasChosenSecret = state.teamPoisons[index] !== null;
+
+          if (team.eliminated) {
+            cardClasses += 'opacity-50 grayscale ';
+            badgeHtml = `<span class="bg-slate-950 text-rose-400 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">☠️ Out</span>`;
+          } else if (isCurrentTurn || isSecretPicker) {
+            cardClasses += 'animate-active-team ring-4 ring-yellow-300 scale-[1.03] z-10 ';
+          } else {
+            cardClasses += 'shadow-cartoon ';
+          }
+
+          if (!team.eliminated) {
+            if (isCurrentTurn) {
+              badgeHtml = `<span class="bg-yellow-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full animate-bounce">🍽️ Your Turn!</span>`;
+            } else if (state.phase === 'SECRET_SELECT') {
+              if (isSecretPicker) {
+                badgeHtml = `<span class="bg-yellow-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full animate-bounce">👀 Picking...</span>`;
+              } else if (hasChosenSecret) {
+                badgeHtml = `<span class="bg-emerald-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">🔒 Ready</span>`;
+              } else {
+                badgeHtml = `<span class="bg-slate-950/40 text-white/90 text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full">⏳ Waiting</span>`;
+              }
+            } else {
+              badgeHtml = `<span class="bg-slate-950/30 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full">✅ Alive</span>`;
+            }
+          }
+          if (state.phase === 'PLAYING' && !team.eliminated && !isCurrentTurn) {
+            hintHtml = `<span class="text-[10px] font-bold text-white/80">Tap to switch</span>`;
+          }
+        } else {
+          // PART 2 TEAM CARD STATUS
+          const isCurrent = state.p2Phase === 'CHOOSING' && state.p2ActiveTeamIndex === index;
+          const isSafeWinner = state.p2Phase === 'REVEALED' && team.p2Choice === state.p2SafeAnswer;
+          const isUnsafeLoser = state.p2Phase === 'REVEALED' && team.p2Choice !== null && team.p2Choice !== state.p2SafeAnswer;
+
+          if (isCurrent) {
+            cardClasses += 'animate-active-team ring-4 ring-yellow-300 scale-[1.03] z-10 ';
+          } else if (isUnsafeLoser) {
+            cardClasses += 'opacity-65 ';
+          } else {
+            cardClasses += 'shadow-cartoon ';
+          }
+
+          if (state.p2Phase === 'CHOOSING') {
+            if (isCurrent) {
+              badgeHtml = `<span class="bg-yellow-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full animate-bounce">🗣️ Answering!</span>`;
+            } else if (team.p2Choice === 'YES') {
+              badgeHtml = `<span class="bg-emerald-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">😋 Yes, please!</span>`;
+            } else if (team.p2Choice === 'NO') {
+              badgeHtml = `<span class="bg-rose-200 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">🙅 No, thank you!</span>`;
+            } else {
+              badgeHtml = `<span class="bg-slate-950/35 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full">⏳ Waiting</span>`;
+            }
+            if (!isCurrent) hintHtml = `<span class="text-[10px] font-bold text-white/85">Tap to select</span>`;
+          } else {
+            if (isSafeWinner) {
+              badgeHtml = `<span class="bg-emerald-300 text-slate-950 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">🛡️ SAFE (+1 pt)</span>`;
+            } else if (isUnsafeLoser) {
+              badgeHtml = `<span class="bg-slate-950 text-rose-400 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full">☠️ UNSAFE!</span>`;
+            } else {
+              badgeHtml = `<span class="bg-slate-950/35 text-white text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full">No Pick</span>`;
+            }
+          }
+        }
+
+        const clickable = (state.activePart === 1 && state.phase === 'PLAYING' && !team.eliminated) ||
+                          (state.activePart === 2 && state.p2Phase === 'CHOOSING');
+
+        return `
+          <div onclick="handleTeamCardTap(${index})" class="${cardClasses} ${clickable ? 'cursor-pointer' : ''}">
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <input
+                type="text"
+                value="${team.name.replace(/"/g, '&quot;')}"
+                onclick="event.stopPropagation()"
+                onchange="updateTeamName(${index}, this.value)"
+                aria-label="Edit Team ${index + 1} Name"
+                class="team-name-input font-display font-bold text-base sm:text-lg text-white w-full min-w-0 truncate"
+              />
+              <div class="bg-slate-950/40 border-2 border-white/30 rounded-xl px-2.5 py-0.5 flex items-center gap-1 shrink-0">
+                <span class="text-sm sm:text-base">🏆</span>
+                <span class="font-display font-bold text-lg sm:text-xl leading-none">${team.score}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              ${badgeHtml}
+              ${hintHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById('status-banner');
+
+      if (state.activePart === 1) {
+        if (state.phase === 'SECRET_SELECT') {
+          const chosenCount = state.teamPoisons.filter(p => p !== null).length;
+          const allReady = allTeamsPoisonSelected();
+          const activeSecretTeam = state.secretStepTeamIndex < 4 ? state.teams[state.secretStepTeamIndex] : null;
+          const prevTeamIdx = state.secretStepTeamIndex > 0 && state.secretStepTeamIndex < 4 ? state.secretStepTeamIndex - 1 : null;
+
+          let headline = '';
+          let subInstruction = '';
+          if (allReady) {
+            headline = '“Everyone, open your eyes!”';
+            subInstruction = `✅ All 4 teams locked in their secret poison! Tap <b>Start Round</b> below!`;
+          } else if (activeSecretTeam) {
+            headline = prevTeamIdx !== null
+              ? `“${state.teams[prevTeamIdx].name} close eyes! ${activeSecretTeam.name}, open your eyes!”`
+              : `“Everyone close eyes! ${activeSecretTeam.name}, open your eyes!”`;
+            subInstruction = state.twoTapConfirm
+              ? `👆 <span class="text-yellow-300 underline">${activeSecretTeam.name}</span>: Tap a food card on the TV, then tap <b>LOCK IN & PASS</b>!`
+              : `🤫 <span class="text-yellow-300 underline">${activeSecretTeam.name}</span>: Tap a food number on the TV (or raise 1–8 fingers)!`;
+          }
+
+          banner.innerHTML = `
+            <div class="bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white border-4 border-slate-900 rounded-3xl px-4 sm:px-6 py-3 shadow-cartoon flex flex-col xl:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="text-4xl sm:text-5xl bg-white/15 p-2.5 rounded-2xl border-2 border-white/25 shrink-0">
+                  ${allReady ? '👀' : '🙈'}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span class="bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full">PART 1: FOOD POISON!</span>
+                    <span class="bg-slate-950/50 text-emerald-300 font-black text-xs sm:text-sm uppercase tracking-wider px-3 py-0.5 rounded-full border border-emerald-400/50">
+                      ${chosenCount}/4 Teams Ready
+                    </span>
+                    ${state.secretJustPickedFlash ? `
+                      <span class="bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider px-3 py-0.5 rounded-full animate-bounce">
+                        🔒 Secret Poison Saved!
+                      </span>
+                    ` : ''}
+                  </div>
+                  <div class="font-display text-xl sm:text-3xl font-bold text-yellow-300 drop-shadow-[0_2px_0_rgba(0,0,0,0.5)] mt-0.5">
+                    ${headline}
+                  </div>
+                  <p class="text-sm sm:text-lg font-bold text-purple-100">
+                    ${subInstruction}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 bg-slate-950/40 p-1.5 rounded-2xl border-2 border-purple-400/40">
+                  ${state.teams.map((t, idx) => {
+                    const isDone = state.teamPoisons[idx] !== null;
+                    const isCurrent = state.secretStepTeamIndex === idx;
+                    return `
+                      <button onclick="selectSecretStepTeam(${idx})" class="cartoon-btn ${isCurrent ? 'bg-yellow-300 text-slate-950 ring-2 ring-white' : isDone ? 'bg-emerald-500 text-slate-950' : 'bg-white/20 text-white'} font-bold text-sm sm:text-base px-3.5 py-2 rounded-xl border-2 border-slate-950 cursor-pointer">
+                        T${idx + 1} ${isDone ? '✓' : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${state.pendingSecretFoodId !== null && state.secretStepTeamIndex < 4 ? `
+                  <button onclick="lockInPendingSecretAndAdvance()" class="cartoon-btn bg-yellow-300 text-slate-950 font-display font-bold text-base sm:text-lg px-5 py-2.5 rounded-2xl border-3 border-slate-950 shadow-cartoon animate-bounce cursor-pointer">
+                    🔒 Lock In & Pass ➡️
+                  </button>
+                ` : ''}
+
+                <button onclick="setPrivacyCurtain(!state.privacyCurtainActive)" class="cartoon-btn bg-indigo-950 text-amber-300 font-display font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl border-3 border-amber-400/70 shadow-cartoon cursor-pointer">
+                  ${state.privacyCurtainActive ? '👀 Show Grid' : '🛡️ Shield Screen'}
+                </button>
+
+                <button onclick="randomizeAllPoisons()" class="cartoon-btn bg-amber-400 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+                  🎲 Random All 4
+                </button>
+
+                <button onclick="startRound()" class="cartoon-btn ${allReady ? 'bg-emerald-400 animate-bounce' : 'bg-emerald-500'} text-slate-950 font-display font-bold text-base sm:text-lg px-5 py-2.5 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+                  🚀 Start Round!
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (state.phase === 'PLAYING') {
+          const activeTeam = state.teams[state.currentTurnIndex];
+          const teamStyle = TEAM_STYLES[activeTeam.id];
+          const survivingCount = state.teams.filter(t => !t.eliminated).length;
+
+          banner.innerHTML = `
+            <div class="bg-white border-4 border-slate-900 rounded-3xl px-4 sm:px-6 py-3 shadow-cartoon flex flex-col lg:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="text-4xl sm:text-5xl animate-float shrink-0">🍽️</div>
+                <div>
+                  <div class="font-display text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                    “What would you like to eat?”
+                  </div>
+                  <div class="text-base sm:text-xl font-extrabold text-slate-600 mt-0.5">
+                    <span class="${teamStyle.bg} text-white px-3 py-0.5 rounded-xl border-2 border-slate-900 mr-1.5">${activeTeam.name}</span>
+                    says: <span class="text-slate-900 italic">“I’d like some __________!”</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="bg-amber-100 border-3 border-slate-900 rounded-2xl px-4 py-2 text-center">
+                  <div class="text-xs font-black uppercase text-amber-800">Teams Alive</div>
+                  <div class="font-display text-2xl font-bold text-slate-900 leading-none">${survivingCount} / 4</div>
+                </div>
+                <div class="bg-rose-100 border-3 border-slate-900 rounded-2xl px-4 py-2 text-center">
+                  <div class="text-xs font-black uppercase text-rose-800">Active Traps</div>
+                  <div class="font-display text-2xl font-bold text-slate-900 leading-none">☠️ Hidden</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const winner = state.teams.find(t => !t.eliminated) || state.teams[0];
+          banner.innerHTML = `
+            <div class="bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 border-4 border-slate-900 rounded-3xl px-5 py-3 shadow-cartoon flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-4xl sm:text-5xl">🏆</span>
+                <div>
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-slate-950">
+                    ${winner.name} Wins Part 1 Round ${state.round}!
+                  </div>
+                  <div class="text-sm sm:text-base font-extrabold text-slate-900">
+                    Continue Part 1 or switch to Part 2: “Would you like some...?”
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="nextRound()" class="cartoon-btn bg-emerald-500 text-white font-display font-bold text-lg px-5 py-2.5 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+                  Next Round ➡️
+                </button>
+                <button onclick="switchGamePart(2)" class="cartoon-btn bg-indigo-600 text-white font-display font-bold text-lg px-5 py-2.5 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+                  Go to Part 2 🍽️➡️
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        // PART 2 BANNER ("WOULD YOU LIKE SOME...?")
+        const food = PART2_FOOD_DECK[state.p2FoodIndex];
+        const activeTeam = state.teams[state.p2ActiveTeamIndex];
+        const teamStyle = TEAM_STYLES[activeTeam.id];
+        const chosenCount = state.teams.filter(t => t.p2Choice !== null).length;
+
+        const turnSubline = state.p2Phase === 'CHOOSING'
+          ? `<span class="${teamStyle.bg} text-white px-3 py-0.5 rounded-xl border-2 border-slate-900 mr-1.5">${activeTeam.name}</span> — Say your answer aloud & tap your choice below!`
+          : `🎉 Revealed! One answer was <span class="text-emerald-700">SAFE (+1 pt)</span> and the other was <span class="text-rose-700">UNSAFE (0 pts)</span>!`;
+
+        banner.innerHTML = `
+          <div class="bg-gradient-to-r ${food.color} border-4 border-slate-900 rounded-3xl px-5 sm:px-8 py-3.5 shadow-cartoon flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 sm:gap-6 text-center sm:text-left">
+              <div class="text-6xl sm:text-7xl animate-float bg-white/85 border-4 border-slate-900 rounded-3xl p-2.5 shadow-cartoon shrink-0">
+                ${food.emoji}
+              </div>
+              <div>
+                <div class="inline-flex items-center gap-2 bg-slate-900 text-amber-300 font-black text-xs sm:text-sm uppercase tracking-wider px-3.5 py-1 rounded-full mb-1">
+                  <span>🍽️ PART 2: YES OR NO?</span>
+                  <span>•</span>
+                  <span>${chosenCount}/4 Teams Locked</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-950 leading-tight">
+                  “Would you like some <span class="underline decoration-wavy decoration-rose-500 text-indigo-900">${food.word}</span>?”
+                </h2>
+                <p class="text-base sm:text-xl font-extrabold text-slate-800 mt-1">
+                  ${turnSubline}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center justify-center gap-2 shrink-0 bg-white/85 border-3 border-slate-900 rounded-2xl px-4 py-2.5 text-center shadow-sm">
+              <div class="text-xs font-black uppercase tracking-wider text-slate-600">Mystery Odds</div>
+              <div class="flex items-center gap-2 font-display text-base sm:text-lg font-bold">
+                <span class="bg-emerald-100 text-emerald-800 border-2 border-emerald-600 px-2.5 py-0.5 rounded-xl">1 SAFE 🛡️</span>
+                <span class="bg-rose-100 text-rose-800 border-2 border-rose-600 px-2.5 py-0.5 rounded-xl">1 UNSAFE ☠️</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderFoodGrid() {
+      const grid = document.getElementById('food-grid');
+
+      grid.innerHTML = FOOD_ITEMS.map(food => {
+        const isEaten = state.eatenFoodIds.includes(food.id);
+        const poisoners = getPoisonersForFood(food.id);
+        const isPoison = poisoners.length > 0;
+        const isTriggered = state.revealedPoisonFoodIds.includes(food.id);
+        const showRevealedPoison = isPoison && (isTriggered || state.phase === 'ROUND_OVER' || state.peeking);
+        const isArmedToEat = state.phase === 'PLAYING' && state.twoTapConfirm && state.armedFoodId === food.id;
+        const isPendingSecret = state.phase === 'SECRET_SELECT' && state.twoTapConfirm && state.pendingSecretFoodId === food.id;
+
+        let cardBg = `bg-gradient-to-b ${food.color} ${food.border}`;
+        let stateClasses = '';
+        let statusOverlay = '';
+
+        if (isEaten) {
+          cardBg = 'bg-slate-200 border-slate-400';
+          stateClasses = 'disabled-card opacity-50 grayscale scale-95 cursor-not-allowed';
+          statusOverlay = `
+            <div class="absolute inset-0 flex items-center justify-center bg-slate-900/25 rounded-[1.35rem]">
+              <span class="bg-emerald-600 text-white font-display font-bold text-lg sm:text-2xl px-5 py-1.5 rounded-full border-3 border-slate-950 -rotate-12 shadow">
+                😋 EATEN!
+              </span>
+            </div>
+          `;
+        } else if (showRevealedPoison) {
+          cardBg = 'bg-gradient-to-b from-lime-400 via-emerald-500 to-green-700 border-slate-950 toxic-card';
+          stateClasses = isTriggered ? 'disabled-card cursor-not-allowed' : 'cursor-pointer';
+          const shortCulprits = poisoners.map(t => `T${t.id + 1}`).join('+');
+          statusOverlay = `
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/50 rounded-[1.35rem] p-2">
+              <span class="text-5xl sm:text-6xl animate-bounce">☠️</span>
+              <span class="bg-lime-300 text-slate-950 font-display font-black text-base sm:text-xl px-3 py-0.5 rounded-full border-3 border-slate-950 uppercase mt-1 shadow">
+                POISONED! (${shortCulprits})
+              </span>
+            </div>
+          `;
+        } else if (isArmedToEat) {
+          cardBg = `bg-gradient-to-b ${food.color} border-yellow-400 armed-card`;
+          stateClasses = 'cursor-pointer';
+          statusOverlay = `
+            <div class="absolute inset-x-2 top-2 flex justify-end pointer-events-none">
+              <span class="bg-yellow-300 text-slate-950 font-display font-black text-xs sm:text-base px-3 py-1 rounded-full border-3 border-slate-950 shadow-lg animate-bounce">
+                👆 TAP AGAIN TO EAT!
+              </span>
+            </div>
+          `;
+        } else if (isPendingSecret) {
+          cardBg = `bg-gradient-to-b from-purple-200 to-indigo-200 border-purple-700 armed-card`;
+          stateClasses = 'cursor-pointer';
+          statusOverlay = `
+            <div class="absolute inset-x-2 top-2 flex justify-end pointer-events-none">
+              <span class="bg-purple-900 text-yellow-300 font-display font-black text-xs sm:text-base px-3 py-1 rounded-full border-2 border-yellow-300 shadow-lg animate-bounce">
+                ☠️ TAP AGAIN TO LOCK!
+              </span>
+            </div>
+          `;
+        } else {
+          stateClasses = 'cursor-pointer shadow-cartoon-lg';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="handleFoodClick(${food.id})"
+            ${isEaten || isTriggered ? 'disabled' : ''}
+            class="food-card relative w-full h-40 sm:h-48 lg:h-56 rounded-3xl border-4 ${cardBg} ${stateClasses} p-3 sm:p-4 flex flex-col items-center justify-between focus:outline-none">
+
+            <div class="absolute top-2.5 left-2.5 w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-slate-900 text-white font-display font-bold text-2xl sm:text-3xl flex items-center justify-center border-2 border-white shadow">
+              ${food.id}
+            </div>
+
+            <div class="text-6xl sm:text-7xl lg:text-8xl mt-2 drop-shadow-[0_4px_4px_rgba(0,0,0,0.15)] transition-transform">
+              ${food.emoji}
+            </div>
+
+            <div class="w-full bg-white/95 border-3 border-slate-900 rounded-2xl py-1.5 px-2 text-center shadow-sm">
+              <span class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-slate-900 tracking-tight">
+                ${food.name}
+              </span>
+            </div>
+
+            ${statusOverlay}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPart2Choices() {
+      const grid = document.getElementById('part2-choices-grid');
+      const options = [
+        {
+          key: 'YES',
+          phrase: '“Yes, please.”',
+          emoji: '😋🙌',
+          baseGradient: 'from-emerald-100 via-teal-100 to-emerald-200',
+          borderColor: 'border-emerald-600'
+        },
+        {
+          key: 'NO',
+          phrase: '“No, thank you.”',
+          emoji: '🙅‍♂️✋',
+          baseGradient: 'from-sky-100 via-indigo-100 to-purple-200',
+          borderColor: 'border-indigo-600'
+        }
+      ];
+
+      grid.innerHTML = options.map(opt => {
+        const teamsPickingThis = state.teams.filter(t => t.p2Choice === opt.key);
+        const isSafe = state.p2SafeAnswer === opt.key;
+        const showOutcome = state.p2Phase === 'REVEALED' || state.peeking;
+        const isArmed = state.p2Phase === 'CHOOSING' && state.twoTapConfirm && state.p2ArmedChoice === opt.key;
+
+        let cardStyle = `bg-gradient-to-b ${opt.baseGradient} ${opt.borderColor} `;
+        let outcomeOverlay = '';
+
+        if (showOutcome) {
+          if (isSafe) {
+            cardStyle = 'bg-gradient-to-b from-emerald-300 via-emerald-400 to-green-500 border-slate-950 ring-4 ring-emerald-300 ';
+            outcomeOverlay = `
+              <div class="mt-2 bg-slate-950 text-emerald-300 font-display font-black text-xl sm:text-2xl px-5 py-1.5 rounded-full border-3 border-emerald-300 shadow">
+                🛡️ SAFE CHOICE! (+1 POINT)
+              </div>
+            `;
+          } else {
+            cardStyle = 'bg-gradient-to-b from-rose-400 via-red-500 to-rose-700 border-slate-950 text-white ';
+            outcomeOverlay = `
+              <div class="mt-2 bg-slate-950 text-rose-400 font-display font-black text-xl sm:text-2xl px-5 py-1.5 rounded-full border-3 border-rose-400 shadow">
+                ☠️ UNSAFE! (0 POINTS)
+              </div>
+            `;
+          }
+        } else if (isArmed) {
+          cardStyle += 'armed-card border-yellow-400 ';
+          outcomeOverlay = `
+            <div class="mt-2 bg-yellow-300 text-slate-950 font-display font-black text-lg sm:text-xl px-5 py-1.5 rounded-full border-3 border-slate-950 shadow animate-bounce">
+              👆 TAP AGAIN TO LOCK FOR ${state.teams[state.p2ActiveTeamIndex].name.toUpperCase()}!
+            </div>
+          `;
+        } else {
+          cardStyle += 'shadow-cartoon-lg ';
+        }
+
+        const teamBadgesHtml = teamsPickingThis.length > 0
+          ? teamsPickingThis.map(t => {
+              const tStyle = TEAM_STYLES[t.id];
+              return `<span class="${tStyle.bg} text-white font-display font-bold text-base sm:text-xl px-4 py-1 rounded-2xl border-3 border-slate-950 shadow">${t.name}</span>`;
+            }).join('')
+          : `<span class="text-slate-600/80 font-extrabold text-sm sm:text-base italic bg-white/60 px-4 py-1 rounded-full">No teams selected yet</span>`;
+
+        return `
+          <button
+            type="button"
+            onclick="handlePart2AnswerTap('${opt.key}')"
+            ${state.p2Phase !== 'CHOOSING' ? 'disabled' : ''}
+            class="choice-card relative w-full min-h-[225px] sm:min-h-[265px] rounded-[2rem] border-5 ${cardStyle} p-5 sm:p-6 flex flex-col items-center justify-between focus:outline-none ${state.p2Phase === 'CHOOSING' ? 'cursor-pointer' : 'cursor-default'}">
+
+            <div class="text-6xl sm:text-7xl drop-shadow-[0_4px_4px_rgba(0,0,0,0.18)]">
+              ${opt.emoji}
+            </div>
+
+            <div class="w-full bg-white/95 text-slate-950 border-4 border-slate-950 rounded-3xl py-3 px-4 text-center shadow-cartoon my-2">
+              <span class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+                ${opt.phrase}
+              </span>
+            </div>
+
+            ${outcomeOverlay}
+
+            <div class="w-full flex flex-wrap items-center justify-center gap-2 pt-2 min-h-[44px]">
+              ${teamBadgesHtml}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPart2RevealBar() {
+      const bar = document.getElementById('part2-reveal-bar');
+      const chosenCount = state.teams.filter(t => t.p2Choice !== null).length;
+
+      if (state.p2Phase === 'CHOOSING') {
+        if (chosenCount === 4) {
+          bar.innerHTML = `
+            <button onclick="revealPart2Outcome()" class="cartoon-btn bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 text-slate-950 font-display text-2xl sm:text-4xl font-bold px-10 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg animate-bounce cursor-pointer">
+              🎉 REVEAL SAFE & UNSAFE! 🎉
+            </button>
+          `;
+        } else if (chosenCount > 0) {
+          bar.innerHTML = `
+            <button onclick="revealPart2Outcome()" class="cartoon-btn bg-amber-300 text-slate-950 font-display text-lg sm:text-xl font-bold px-7 py-3 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+              ⚡ Reveal Early (${chosenCount}/4 Teams Ready)
+            </button>
+          `;
+        } else {
+          bar.innerHTML = '';
+        }
+      } else {
+        bar.innerHTML = `
+          <button onclick="part2NextRound()" class="cartoon-btn bg-emerald-500 text-white font-display text-2xl sm:text-3xl font-bold px-10 py-4 rounded-3xl border-4 border-slate-950 shadow-cartoon-lg cursor-pointer">
+            Next Food & Next Round ➡️
+          </button>
+        `;
+      }
+    }
+
+    function renderFooterControls() {
+      const peekBtn = document.getElementById('btn-peek-secret');
+      const rightGroup = document.getElementById('part-controls-group');
+
+      if (state.activePart === 1) {
+        const hasAnyPoison = state.teamPoisons.some(p => p !== null);
+        if (hasAnyPoison && state.phase !== 'ROUND_OVER') {
+          peekBtn.classList.remove('hidden');
+          peekBtn.textContent = state.peeking ? '👁️ Peek Poison: ON' : '👁️ Peek Poison: OFF';
+        } else {
+          peekBtn.classList.add('hidden');
+        }
+
+        rightGroup.innerHTML = `
+          <button onclick="enterSecretSelection()" class="cartoon-btn bg-purple-500 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🙈 Secret Poison
+          </button>
+          <button onclick="startRound()" class="cartoon-btn bg-emerald-500 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🚀 Start Round
+          </button>
+          <button onclick="resetRound()" class="cartoon-btn bg-amber-400 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🔄 Reset Round
+          </button>
+          <button onclick="nextRound()" class="cartoon-btn bg-sky-400 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            ➡️ Next Round
+          </button>
+          <button onclick="requestResetScores()" class="cartoon-btn bg-rose-500 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🗑️ Reset Scores
+          </button>
+        `;
+      } else {
+        if (state.p2Phase === 'CHOOSING') {
+          peekBtn.classList.remove('hidden');
+          peekBtn.textContent = state.peeking ? '👁️ Peek Safe Answer: ON' : '👁️ Peek Safe Answer: OFF';
+        } else {
+          peekBtn.classList.add('hidden');
+        }
+
+        rightGroup.innerHTML = `
+          <button onclick="part2CycleFood()" class="cartoon-btn bg-purple-500 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🔀 Change Food
+          </button>
+          <button onclick="part2ResetRound()" class="cartoon-btn bg-amber-400 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🔄 Redo Round
+          </button>
+          <button onclick="part2NextRound()" class="cartoon-btn bg-sky-400 text-slate-950 font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            ➡️ Next Food
+          </button>
+          <button onclick="requestResetScores()" class="cartoon-btn bg-rose-500 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl border-3 border-slate-950 shadow-cartoon cursor-pointer">
+            🗑️ Reset Scores
+          </button>
+        `;
+      }
+
+      peekBtn.classList.toggle('bg-amber-400', state.peeking);
+      peekBtn.classList.toggle('text-slate-950', state.peeking);
+      peekBtn.classList.toggle('bg-slate-800', !state.peeking);
+      peekBtn.classList.toggle('text-amber-300', !state.peeking);
+    }
+
+    // =========================================================================
+    // 9. CELEBRATION CONFETTI ENGINE (Canvas)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      stopConfetti();
+      const colors = ['#f43f5e', '#38bdf8', '#10b981', '#facc15', '#a855f7', '#fb923c'];
+      confettiParticles = Array.from({ length: 140 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+        w: Math.random() * 12 + 6,
+        h: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 4 + 2.5,
+        speedX: (Math.random() - 0.5) * 3,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 10
+      }));
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          if (p.y > confettiCanvas.height) {
+            p.y = -20;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      }
+      animateConfetti();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZE GAME ON LOAD
+    // =========================================================================
+    window.onload = function () {
+      assignRandomPart2SafeOutcome();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
